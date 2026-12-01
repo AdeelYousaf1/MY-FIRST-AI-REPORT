@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 3.0769230769230766,
+        "y": 1.5384615384615383
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Inpatient_Pat",
+          "nodeLineageTag": "a8c6c9f2-1803-45d0-82fd-0018f515333a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 376.30769230769226,
+            "y": 0
+          },
+          "nodeIndex": "Inpatient_provdr",
+          "nodeLineageTag": "470e2d5f-ca27-4360-a497-e1c5eea658ab",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 5.5384615384615472,
+            "y": 494.30769230769221
+          },
+          "nodeIndex": "Outpatient_Pat",
+          "nodeLineageTag": "835f0c5c-bc68-4bf9-85b6-61ae2805a1d9",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 374.76923076923077,
+            "y": 390.76923076923077
+          },
+          "nodeIndex": "Outpatient_provdr",
+          "nodeLineageTag": "06cc3e18-1d9f-4056-8415-bad4a7e1cea3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 274.30769230769226
+          },
+          "nodeIndex": "Patient_history_samp",
+          "nodeLineageTag": "e7c21486-3ba2-41db-bdd3-3ec823d9c94a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 794.25641025641028,
+            "y": 0
+          },
+          "nodeIndex": "Review_patient_history_samp",
+          "nodeLineageTag": "62126d99-14eb-47ed-be3b-0d295e41169a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 797.82847038019452,
+            "y": 281.74535809018573
+          },
+          "nodeIndex": "Rreview_transaction_coo",
+          "nodeLineageTag": "c6e51bcf-eb29-4fd2-9193-5c5b5ae8ae55",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 787.69230769230774,
+            "y": 528.02298850574721
+          },
+          "nodeIndex": "Transaction_coo",
+          "nodeLineageTag": "62bbec90-45bf-48e6-9eef-3b9c30902c24",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 7
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 65,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

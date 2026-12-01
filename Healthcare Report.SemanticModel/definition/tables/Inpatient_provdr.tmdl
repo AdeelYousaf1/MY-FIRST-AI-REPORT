@@ -1,0 +1,120 @@
+table Inpatient_provdr
+	lineageTag: 470e2d5f-ca27-4360-a497-e1c5eea658ab
+
+	column 'DRG Definition'
+		dataType: string
+		lineageTag: af63a560-b963-425d-9896-f9ad8e657b6a
+		summarizeBy: none
+		sourceColumn: DRG Definition
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: cc47243b-7757-4ce3-af38-565db0580f57
+		summarizeBy: none
+		sourceColumn: Provider Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Name'
+		dataType: string
+		lineageTag: cef738c1-5533-4b84-866f-06edde51def8
+		summarizeBy: none
+		sourceColumn: Provider Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Street Address'
+		dataType: string
+		lineageTag: 58bf0dd0-e148-4cf3-ba37-2fe3a3b28f52
+		summarizeBy: none
+		sourceColumn: Provider Street Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider City'
+		dataType: string
+		lineageTag: 0bdcfd25-8f1a-440a-ab12-1942705d3970
+		summarizeBy: none
+		sourceColumn: Provider City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider State'
+		dataType: string
+		lineageTag: da9dde1e-d5bd-4068-85bb-5459ebf0d5d1
+		summarizeBy: none
+		sourceColumn: Provider State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Zip Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7febc1f2-e46c-4e95-b1bb-cd4d20e0f890
+		summarizeBy: count
+		sourceColumn: Provider Zip Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hospital Referral Region (HRR) Description'
+		dataType: string
+		lineageTag: 3b1115bc-b71e-4ee7-8a38-e3b4ff8cfe02
+		summarizeBy: none
+		sourceColumn: Hospital Referral Region (HRR) Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Discharges'
+		dataType: int64
+		formatString: 0
+		lineageTag: f57543e5-cb53-44a3-8122-23b7525f5ea5
+		summarizeBy: sum
+		sourceColumn: Total Discharges
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average Covered Charges'
+		dataType: double
+		lineageTag: d7ef6f07-4811-442b-8a36-06440e313737
+		summarizeBy: sum
+		sourceColumn: Average Covered Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Average Total Payments'
+		dataType: double
+		lineageTag: e16d1349-92ef-4cd0-9ab9-da5b9c4edf49
+		summarizeBy: sum
+		sourceColumn: Average Total Payments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Average Medicare Payments'
+		dataType: double
+		lineageTag: bad955f8-a06c-4016-850d-25a66b409dd7
+		summarizeBy: sum
+		sourceColumn: Average Medicare Payments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Inpatient_provdr = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\adeel\Downloads\Healcare Dataset\Inpatient_provdr.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DRG Definition", type text}, {"Provider Id", Int64.Type}, {"Provider Name", type text}, {"Provider Street Address", type text}, {"Provider City", type text}, {"Provider State", type text}, {"Provider Zip Code", Int64.Type}, {"Hospital Referral Region (HRR) Description", type text}, {"Total Discharges", Int64.Type}, {"Average Covered Charges", type number}, {"Average Total Payments", type number}, {"Average Medicare Payments", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

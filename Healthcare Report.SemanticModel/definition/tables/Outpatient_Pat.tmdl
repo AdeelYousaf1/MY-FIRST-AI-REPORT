@@ -1,0 +1,52 @@
+table Outpatient_Pat
+	lineageTag: 835f0c5c-bc68-4bf9-85b6-61ae2805a1d9
+
+	column APC
+		dataType: string
+		lineageTag: 3ab9b68b-93ae-4dc2-9dc5-13e884f10f6e
+		summarizeBy: none
+		sourceColumn: APC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outpatient Services'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f7af13c-5154-4646-95bd-7c59656fb038
+		summarizeBy: none
+		sourceColumn: Outpatient Services
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average Estimated Submitted Charges'
+		dataType: double
+		lineageTag: 46423a9b-b75e-4f70-b22b-e919c0e66e9f
+		summarizeBy: none
+		sourceColumn: Average Estimated Submitted Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Average Total Payments'
+		dataType: double
+		lineageTag: 7f22b9fa-f00a-431d-9ea3-2f425907ab96
+		summarizeBy: none
+		sourceColumn: Average Total Payments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Outpatient_Pat = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\adeel\Downloads\Healcare Dataset\Outpatient_Pat.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"APC", type text}, {"Outpatient Services", Int64.Type}, {"Average Estimated Submitted Charges", type number}, {"Average Total Payments", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

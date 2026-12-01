@@ -1,0 +1,110 @@
+table Outpatient_provdr
+	lineageTag: 06cc3e18-1d9f-4056-8415-bad4a7e1cea3
+
+	column APC
+		dataType: string
+		lineageTag: 45762b7c-ff4f-4bab-8218-11df24c65ed7
+		summarizeBy: none
+		sourceColumn: APC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Id'
+		dataType: int64
+		formatString: 0
+		lineageTag: c7aae1fe-837a-4bd5-9246-e71f97ab3398
+		summarizeBy: none
+		sourceColumn: Provider Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Name'
+		dataType: string
+		lineageTag: 03abef61-c579-49d4-a3d7-1a27b1ece7fa
+		summarizeBy: none
+		sourceColumn: Provider Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Street Address'
+		dataType: string
+		lineageTag: 58a6123c-01f3-4abe-8883-c04d1c86e03e
+		summarizeBy: none
+		sourceColumn: Provider Street Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider City'
+		dataType: string
+		lineageTag: c31af699-cf32-4302-ab2d-d4c715bd3cd1
+		summarizeBy: none
+		sourceColumn: Provider City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider State'
+		dataType: string
+		lineageTag: e6d5b12f-201d-407c-b9cb-0b9f63316404
+		summarizeBy: none
+		sourceColumn: Provider State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Zip Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 87bd10be-d696-4403-8f01-cb36930ccb60
+		summarizeBy: count
+		sourceColumn: Provider Zip Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hospital Referral Region (HRR) Description'
+		dataType: string
+		lineageTag: 3dfba280-14e0-4fb4-be05-fe10ab6ade11
+		summarizeBy: none
+		sourceColumn: Hospital Referral Region (HRR) Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Outpatient Services'
+		dataType: int64
+		formatString: 0
+		lineageTag: 026f6f3d-01df-42ea-986a-34682487aedb
+		summarizeBy: sum
+		sourceColumn: Outpatient Services
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average  Estimated Submitted Charges'
+		dataType: double
+		lineageTag: eadbe4ac-8b0f-44b9-99bc-671f07016bc1
+		summarizeBy: sum
+		sourceColumn: Average  Estimated Submitted Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Average Total Payments'
+		dataType: double
+		lineageTag: 7ad63771-10e4-40de-a885-cae32cb41de7
+		summarizeBy: sum
+		sourceColumn: Average Total Payments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Outpatient_provdr = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\adeel\Downloads\Healcare Dataset\Outpatient_provdr.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"APC", type text}, {"Provider Id", Int64.Type}, {"Provider Name", type text}, {"Provider Street Address", type text}, {"Provider City", type text}, {"Provider State", type text}, {"Provider Zip Code", Int64.Type}, {"Hospital Referral Region (HRR) Description", type text}, {"Outpatient Services", Int64.Type}, {"Average  Estimated Submitted Charges", type number}, {"Average Total Payments", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

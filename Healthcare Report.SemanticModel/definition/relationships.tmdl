@@ -1,0 +1,44 @@
+relationship AutoDetected_4ea5827c-ac97-4ffe-82de-3c214a794ad8
+	fromColumn: Inpatient_provdr.'DRG Definition'
+	toColumn: Inpatient_Pat.'DRG Definition'
+
+relationship e8c17943-4cdd-7d3d-8667-ed0b9918b605
+	fromColumn: Outpatient_provdr.APC
+	toColumn: Outpatient_Pat.APC
+
+relationship a38f229a-75bf-cbef-ea81-56855eff3199
+	fromColumn: Inpatient_provdr.'Provider Id'
+	toColumn: Patient_history_samp.id
+
+relationship 1716e476-a9e8-8538-9dc3-3de3e8ea8fd4
+	fromColumn: Inpatient_provdr.'Provider Id'
+	toColumn: Review_patient_history_samp.id
+
+relationship 327b1456-f799-c0eb-1e3a-1450c21cc764
+	fromColumn: Outpatient_provdr.'Provider Id'
+	toColumn: Patient_history_samp.id
+
+relationship 6075d7c3-683c-1d2f-2a53-faa3ce1bd8b2
+	fromColumn: Outpatient_provdr.'Provider Id'
+	toColumn: Review_patient_history_samp.id
+
+relationship 1791bbc9-c1da-7258-d841-a75b7e82aba8
+	toCardinality: many
+	fromColumn: Outpatient_provdr.'Provider Id'
+	toColumn: Rreview_transaction_coo.id
+
+relationship 9f5cc611-fbc5-f8f4-37e9-26a0cbedc7f0
+	toCardinality: many
+	fromColumn: Outpatient_provdr.'Provider Id'
+	toColumn: Transaction_coo.id
+
+relationship 84998fcb-6f80-65e0-85f5-5c21b26885ba
+	toCardinality: many
+	fromColumn: Inpatient_provdr.'Provider Id'
+	toColumn: Rreview_transaction_coo.id
+
+relationship 9a4d1046-602d-c325-4769-c860a8a92d0a
+	toCardinality: many
+	fromColumn: Inpatient_provdr.'Provider Id'
+	toColumn: Transaction_coo.id
+

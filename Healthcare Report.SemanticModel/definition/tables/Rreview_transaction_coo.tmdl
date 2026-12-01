@@ -1,0 +1,42 @@
+table Rreview_transaction_coo
+	lineageTag: c6e51bcf-eb29-4fd2-9193-5c5b5ae8ae55
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: be6cbdf4-9e7a-4723-95ec-eaa697b03c24
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column global_proc_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5469cbc3-f58d-4056-ad78-049f0ff993ea
+		summarizeBy: sum
+		sourceColumn: global_proc_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9db0249d-42db-4b4b-8ebd-30c88583ce9b
+		summarizeBy: sum
+		sourceColumn: count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Rreview_transaction_coo = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\adeel\Downloads\Healcare Dataset\Rreview_transaction_coo.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"id", Int64.Type}, {"global_proc_id", Int64.Type}, {"count", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

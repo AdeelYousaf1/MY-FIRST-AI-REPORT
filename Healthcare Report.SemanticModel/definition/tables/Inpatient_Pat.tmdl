@@ -1,0 +1,62 @@
+table Inpatient_Pat
+	lineageTag: a8c6c9f2-1803-45d0-82fd-0018f515333a
+
+	column 'DRG Definition'
+		dataType: string
+		lineageTag: ada6ef47-d1b3-4bd7-bf9b-bd53f5b282f2
+		summarizeBy: none
+		sourceColumn: DRG Definition
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Discharges'
+		dataType: int64
+		formatString: 0
+		lineageTag: 94b48ea1-8260-4e2d-973b-27da74bf38d6
+		summarizeBy: none
+		sourceColumn: Total Discharges
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Average Covered Charges'
+		dataType: double
+		lineageTag: fc22b9bb-1f15-47dc-baf1-bbad8388422e
+		summarizeBy: none
+		sourceColumn: Average Covered Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Average Total Payments'
+		dataType: double
+		lineageTag: 0a627f76-f1c3-4c98-b9dd-f2ca3eeb513b
+		summarizeBy: none
+		sourceColumn: Average Total Payments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Average Medicare Payments'
+		dataType: double
+		lineageTag: 76897b3f-cbb5-4810-945b-bdee1c73547b
+		summarizeBy: none
+		sourceColumn: Average Medicare Payments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Inpatient_Pat = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\adeel\Downloads\Healcare Dataset\Inpatient_Pat.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DRG Definition", type text}, {"Total Discharges", Int64.Type}, {"Average Covered Charges", type number}, {"Average Total Payments", type number}, {"Average Medicare Payments", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
