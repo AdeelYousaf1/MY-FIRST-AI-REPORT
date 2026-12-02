@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "card4",
+  "position": {
+    "x": 950,
+    "y": 20,
+    "z": 4000,
+    "height": 100,
+    "width": 290,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Inpatient_provdr"
+                    }
+                  },
+                  "Property": "Payment to Charge Ratio"
+                }
+              },
+              "nativeQueryRef": "Payment to Charge Ratio",
+              "active": true,
+              "queryRef": "Inpatient_provdr.Payment to Charge Ratio"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

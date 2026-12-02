@@ -1,6 +1,18 @@
 table Inpatient_provdr
 	lineageTag: 470e2d5f-ca27-4360-a497-e1c5eea658ab
 
+	measure 'Discharges Total' = SUM ( Inpatient_provdr[Total Discharges] )
+		formatString: #,0
+
+	measure 'Avg Covered Charges' = DIVIDE ( SUMX ( Inpatient_provdr, Inpatient_provdr[Average Covered Charges] * Inpatient_provdr[Total Discharges] ), [Discharges Total] )
+		formatString: $#,0.00
+
+	measure 'Avg Total Payments' = DIVIDE ( SUMX ( Inpatient_provdr, Inpatient_provdr[Average Total Payments] * Inpatient_provdr[Total Discharges] ), [Discharges Total] )
+		formatString: $#,0.00
+
+	measure 'Payment to Charge Ratio' = DIVIDE ( [Avg Total Payments], [Avg Covered Charges] )
+		formatString: 0.0%
+
 	column 'DRG Definition'
 		dataType: string
 		lineageTag: af63a560-b963-425d-9896-f9ad8e657b6a
