@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "table1",
+  "position": {
+    "x": 790,
+    "y": 140,
+    "z": 7000,
+    "height": 560,
+    "width": 470,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Inpatient_Pat"
+                    }
+                  },
+                  "Property": "DRG Definition"
+                }
+              },
+              "nativeQueryRef": "DRG Definition",
+              "active": true,
+              "queryRef": "Inpatient_Pat.DRG Definition"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Inpatient_provdr"
+                    }
+                  },
+                  "Property": "Discharges Total"
+                }
+              },
+              "nativeQueryRef": "Discharges Total",
+              "active": true,
+              "queryRef": "Inpatient_provdr.Discharges Total"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

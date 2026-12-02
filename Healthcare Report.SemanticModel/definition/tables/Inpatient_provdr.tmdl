@@ -12,7 +12,7 @@ table Inpatient_provdr
 
 	measure 'Payment to Charge Ratio' = DIVIDE ( [Avg Total Payments], [Avg Covered Charges] )
 		formatString: 0.0%
-	
+
 	column 'DRG Definition'
 		dataType: string
 		lineageTag: af63a560-b963-425d-9896-f9ad8e657b6a
