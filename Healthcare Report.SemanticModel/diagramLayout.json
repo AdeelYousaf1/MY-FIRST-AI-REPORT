@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 3.0769230769230766,
-        "y": 1.5384615384615383
+        "x": 0,
+        "y": 0
       },
       "nodes": [
         {
@@ -75,7 +75,7 @@
         },
         {
           "location": {
-            "x": 794.25641025641028,
+            "x": 737.33333333333337,
             "y": 0
           },
           "nodeIndex": "Review_patient_history_samp",
@@ -88,29 +88,42 @@
         },
         {
           "location": {
-            "x": 797.82847038019452,
-            "y": 281.74535809018573
+            "x": 650.13616268788678,
+            "y": 523.28381962864728
           },
           "nodeIndex": "Rreview_transaction_coo",
           "nodeLineageTag": "c6e51bcf-eb29-4fd2-9193-5c5b5ae8ae55",
           "size": {
             "height": 152,
-            "width": 234
+            "width": 206.30769230769249
           },
           "zIndex": 6
         },
         {
           "location": {
-            "x": 787.69230769230774,
-            "y": 528.02298850574721
+            "x": 892.30769230769226,
+            "y": 526.48452696728577
           },
           "nodeIndex": "Transaction_coo",
           "nodeLineageTag": "62bbec90-45bf-48e6-9eef-3b9c30902c24",
           "size": {
             "height": 152,
-            "width": 234
+            "width": 184.76923076923083
           },
           "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 740.2900088417332,
+            "y": 223.84615384615387
+          },
+          "nodeIndex": "Dim_Provider",
+          "nodeLineageTag": "9dc02b0c-a4f6-4be6-8ea9-b5606c62d640",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

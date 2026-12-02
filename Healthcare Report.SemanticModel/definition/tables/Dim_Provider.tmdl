@@ -1,0 +1,79 @@
+table Dim_Provider
+	lineageTag: 9dc02b0c-a4f6-4be6-8ea9-b5606c62d640
+
+	column 'Provider Id'
+		formatString: 0
+		lineageTag: 8c862712-9c9c-4850-94be-427c303f6ec3
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [Provider Id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Name'
+		lineageTag: 8675b1f8-48ca-42fc-8da4-f9941f21f553
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Provider Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider City'
+		lineageTag: d7308b6c-eb8b-4fc8-af4f-e4b22d13deb5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Provider City]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider State'
+		lineageTag: 90a7c420-e580-477f-bf69-d578824b7737
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Provider State]
+
+		annotation SummarizationSetBy = Automatic
+
+	column HRR
+		lineageTag: ad87edf4-d5b6-4f14-8160-51f655f5a011
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [HRR]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Provider = calculated
+		mode: import
+		source =
+				
+				VAR Combined =
+				    UNION (
+				        SELECTCOLUMNS (
+				            Inpatient_provdr,
+				            "Provider Id", Inpatient_provdr[Provider Id],
+				            "Provider Name", Inpatient_provdr[Provider Name],
+				            "Provider City", Inpatient_provdr[Provider City],
+				            "Provider State", Inpatient_provdr[Provider State],
+				            "HRR", Inpatient_provdr[Hospital Referral Region (HRR) Description]
+				        ),
+				        SELECTCOLUMNS (
+				            Outpatient_provdr,
+				            "Provider Id", Outpatient_provdr[Provider Id],
+				            "Provider Name", Outpatient_provdr[Provider Name],
+				            "Provider City", Outpatient_provdr[Provider City],
+				            "Provider State", Outpatient_provdr[Provider State],
+				            "HRR", Outpatient_provdr[Hospital Referral Region (HRR) Description]
+				        )
+				    )
+				RETURN
+				    GROUPBY (
+				        Combined,
+				        [Provider Id],
+				        "Provider Name", MINX ( CURRENTGROUP (), [Provider Name] ),
+				        "Provider City", MINX ( CURRENTGROUP (), [Provider City] ),
+				        "Provider State", MINX ( CURRENTGROUP (), [Provider State] ),
+				        "HRR", MINX ( CURRENTGROUP (), [HRR] )
+				    )
+
+	annotation PBI_Id = a48c9a1d84b4408e985cefc2867c8d50
+

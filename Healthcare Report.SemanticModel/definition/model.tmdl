@@ -21,6 +21,7 @@ ref table Patient_history_samp
 ref table Review_patient_history_samp
 ref table Rreview_transaction_coo
 ref table Transaction_coo
+ref table Dim_Provider
 
 ref cultureInfo en-US
 
