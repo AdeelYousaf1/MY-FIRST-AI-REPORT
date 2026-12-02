@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "bar1",
   "position": {
     "x": 290,
@@ -26,9 +26,9 @@
                   "Property": "Provider State"
                 }
               },
+              "queryRef": "Dim_Provider.Provider State",
               "nativeQueryRef": "Provider State",
-              "active": true,
-              "queryRef": "Dim_Provider.Provider State"
+              "active": true
             }
           ]
         },
@@ -45,14 +45,63 @@
                   "Property": "Avg Total Payments"
                 }
               },
+              "queryRef": "Inpatient_provdr.Avg Total Payments",
               "nativeQueryRef": "Avg Total Payments",
-              "active": true,
-              "queryRef": "Inpatient_provdr.Avg Total Payments"
+              "active": true
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Inpatient_provdr"
+                  }
+                },
+                "Property": "Avg Total Payments"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "512989683181efac8eaf",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Provider"
+              }
+            },
+            "Property": "Provider State"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3d0653deff417d3a11a2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Inpatient_provdr"
+              }
+            },
+            "Property": "Avg Total Payments"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
