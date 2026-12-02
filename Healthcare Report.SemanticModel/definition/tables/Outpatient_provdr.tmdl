@@ -1,6 +1,22 @@
 table Outpatient_provdr
 	lineageTag: 06cc3e18-1d9f-4056-8415-bad4a7e1cea3
 
+	measure 'Outpatient Services Total' = SUM ( Outpatient_provdr[Outpatient Services] )
+		formatString: #,0
+		lineageTag: e82eab4e-5404-4139-9244-62030539941a
+
+	measure 'Avg Outpatient Submitted Charges' = DIVIDE ( SUMX ( Outpatient_provdr, Outpatient_provdr[Average  Estimated Submitted Charges] * Outpatient_provdr[Outpatient Services] ), [Outpatient Services Total] )
+		formatString: $#,0.00
+		lineageTag: 1fc3be12-849c-440b-88f2-b10e7472454e
+
+	measure 'Avg Outpatient Payments' = DIVIDE ( SUMX ( Outpatient_provdr, Outpatient_provdr[Average Total Payments] * Outpatient_provdr[Outpatient Services] ), [Outpatient Services Total] )
+		formatString: $#,0.00
+		lineageTag: d5522677-53b6-43d2-a1c5-2bb859f8217e
+
+	measure 'Outpatient Payment Ratio' = DIVIDE ( [Avg Outpatient Payments], [Avg Outpatient Submitted Charges] )
+		formatString: 0.0%
+		lineageTag: 621e8ec5-7a45-445a-8c12-121fc31bd733
+
 	column APC
 		dataType: string
 		lineageTag: 45762b7c-ff4f-4bab-8218-11df24c65ed7

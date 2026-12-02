@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "card2",
+  "position": {
+    "x": 330,
+    "y": 20,
+    "z": 2000,
+    "height": 100,
+    "width": 290,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Outpatient_provdr"
+                    }
+                  },
+                  "Property": "Avg Outpatient Submitted Charges"
+                }
+              },
+              "nativeQueryRef": "Avg Outpatient Submitted Charges",
+              "active": true,
+              "queryRef": "Outpatient_provdr.Avg Outpatient Submitted Charges"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
